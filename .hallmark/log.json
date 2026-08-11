@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-08-11",
+    "macrostructure": "Long Document / Contribution Index",
+    "theme": "studied-DNA",
+    "theme_axes": "dark / terminal-mono / technical",
+    "vibe": "Animated open-source engineering dossier",
+    "enrichment": "dot-morph canvas + organization-logo contribution timeline",
+    "brief": "Recruiter-facing backend portfolio led by verified OSS contributions and shipped projects"
+  },
+  {
     "date": "2026-07-16",
     "macrostructure": "Split Studio",
     "theme": "custom",

@@ -7,13 +7,13 @@ type Theme = "light" | "dark";
 
 export function ThemeToggle() {
   // The first client render must match the server. Restore preference after hydration.
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("theme");
-    if (savedTheme !== "dark") return;
+    if (savedTheme !== "light") return;
 
-    const frame = window.requestAnimationFrame(() => setTheme("dark"));
+    const frame = window.requestAnimationFrame(() => setTheme("light"));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 

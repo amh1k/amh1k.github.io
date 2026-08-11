@@ -8,181 +8,294 @@ import {
   MapPin,
   UserRound,
 } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { ProjectVisual } from "@/components/project-visual";
+import { DotMorph } from "@/components/dot-morph";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
-  aboutCards,
   achievements,
   education,
+  openCodeReview,
+  ossActivityLedger,
+  ossOrganizations,
+  ossStats,
   profile,
   projects,
   skillGroups,
-  stats,
 } from "@/lib/portfolio-data";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const withBasePath = (path: string) =>
   path.startsWith("/") ? `${basePath}${path}` : path;
 
-const socialLinks = [
-  { label: "GitHub", href: profile.github, icon: Code2 },
-  { label: "LinkedIn", href: profile.linkedin, icon: UserRound },
-  { label: "Resume", href: withBasePath(profile.resume), icon: FileText },
+const projectPriority = ["mithril", "monitor", "algorithms", "dsl", "go"];
+const featuredProjects = [...projects].sort((first, second) => {
+  const firstIndex = projectPriority.indexOf(first.visual);
+  const secondIndex = projectPriority.indexOf(second.visual);
+  return (
+    (firstIndex === -1 ? projectPriority.length : firstIndex) -
+    (secondIndex === -1 ? projectPriority.length : secondIndex)
+  );
+});
+
+const organizationVisuals: Record<string, { logo: string; role: string }> = {
+  "KubeStellar Console": {
+    logo: "/images/oss/kubestellar.png",
+    role: "CNCF ecosystem contributor",
+  },
+  "OpenEverest Documentation": {
+    logo: "/images/oss/openeverest.png",
+    role: "Documentation contributor",
+  },
+  "Kubeflow SDK": {
+    logo: "/images/oss/kubeflow.png",
+    role: "CNCF ecosystem contributor",
+  },
+  "Apache Magpie": {
+    logo: "/images/oss/apache.png",
+    role: "Apache contributor",
+  },
+  OpenSRE: {
+    logo: "/images/oss/opensre.png",
+    role: "Backend and SRE contributor",
+  },
+  Observal: {
+    logo: "/images/oss/observal.jpg",
+    role: "Observability contributor",
+  },
+};
+
+const ossTimeline = [
+  {
+    name: openCodeReview.name,
+    repositoryUrl: openCodeReview.repositoryUrl,
+    category: "2026 · 15 authored PRs",
+    role: "Flagship open-source contributor",
+    logo: "/images/oss/alibaba.png",
+    summary: openCodeReview.summary,
+    pullRequests: ossActivityLedger.filter(
+      (pullRequest) =>
+        pullRequest.repository === openCodeReview.repository && pullRequest.status !== "closed",
+    ),
+  },
+  ...ossOrganizations.map((organization) => ({
+    ...organization,
+    category: `2026 · ${organization.contributionCount}`,
+    role: organizationVisuals[organization.name].role,
+    logo: organizationVisuals[organization.name].logo,
+  })),
 ];
 
-const projectPriority = ["mithril", "monitor", "algorithms", "dsl", "go"];
-const featuredProjects = [...projects].sort(
-  (first, second) => {
-    const firstIndex = projectPriority.indexOf(first.visual);
-    const secondIndex = projectPriority.indexOf(second.visual);
-    return (firstIndex === -1 ? projectPriority.length : firstIndex)
-      - (secondIndex === -1 ? projectPriority.length : secondIndex);
-  },
-);
+function StatusMark({ status }: { status: "merged" | "open" | "closed" }) {
+  return <span className={`status-mark status-${status}`}>{status}</span>;
+}
 
 export default function HomePage() {
   return (
-    <main id="home" className="site-shell">
+    <main id="home" className="site-frame">
       <ScrollReveal />
 
-      <header className="edge-nav reveal" style={{ "--i": 0 } as React.CSSProperties}>
-        <a className="wordmark" href="#home" aria-label="Abdul Moiz Hussain, home">
-          Abdul Moiz
+      <header className="site-nav reveal" style={{ "--i": 0 } as React.CSSProperties}>
+        <a className="brand" href="#home" aria-label="Abdul Moiz Hussain, home">
+          <span aria-hidden="true">AM</span>
+          <strong>Abdul Moiz Hussain</strong>
         </a>
-        <div className="edge-actions">
-          <a href="#projects">Selected work</a>
-          <ThemeToggle />
-        </div>
+        <nav aria-label="Primary navigation">
+          <a href="#open-source">Open source</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+        </nav>
+        <ThemeToggle />
       </header>
 
       <section className="hero reveal" style={{ "--i": 1 } as React.CSSProperties}>
         <div className="hero-copy">
-          <p className="hero-deck">Full-stack engineer · backend first</p>
-          <h1>Full-stack engineering, backend first.</h1>
-          <p className="hero-lede">{profile.tagline}</p>
+          <p className="command-line"><span>$</span> whoami</p>
+          <h1>{profile.name}</h1>
+          <p className="hero-role">
+            Backend-first full-stack engineer.
+            <span> Open source contributor.</span>
+          </p>
+          <p className="hero-lede">
+            I build reliable APIs, real-time systems, background workers, and
+            complete web products. My upstream work spans Alibaba OpenCodeReview,
+            CNCF projects, Apache tooling, and backend/SRE codebases.
+          </p>
           <div className="hero-actions">
-            <a className="primary-link" href="#projects">
-              Read the work <ArrowDown aria-hidden="true" size={18} />
+            <a className="button-primary" href="#open-source">
+              View contributions <ArrowDown aria-hidden="true" size={17} />
             </a>
-            <a className="text-link" href={`mailto:${profile.email}`}>
-              Write to me <ArrowUpRight aria-hidden="true" size={17} />
+            <a
+              className="button-secondary"
+              href={withBasePath(profile.resume)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Resume <FileText aria-hidden="true" size={16} />
             </a>
           </div>
+          <div className="social-row" aria-label="Professional profiles">
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              <Code2 aria-hidden="true" size={16} /> GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              <UserRound aria-hidden="true" size={16} /> LinkedIn
+            </a>
+            <a href={`mailto:${profile.email}`}>
+              <Mail aria-hidden="true" size={16} /> Email
+            </a>
+          </div>
+          <DotMorph />
         </div>
 
-        <aside className="hero-proof" aria-label="Portrait of Abdul Moiz Hussain">
-          <figure className="portrait-wrap">
+        <aside className="hero-profile" aria-label="Profile summary">
+          <figure className="portrait-frame">
             <Image
-              className="portrait"
               src={withBasePath("/images/profile.jpeg")}
               alt="Portrait of Abdul Moiz Hussain"
-              width={328}
-              height={328}
-              sizes="(min-width: 60rem) 304px, (min-width: 40rem) 272px, 80vw"
+              width={512}
+              height={512}
+              sizes="(min-width: 60rem) 320px, (min-width: 40rem) 280px, 72vw"
               priority
             />
           </figure>
+          <div className="profile-readout">
+            <p><span>focus</span> backend / distributed work</p>
+            <p><span>location</span> Karachi, Pakistan</p>
+            <p><span>status</span> open to engineering roles</p>
+          </div>
         </aside>
       </section>
 
-      <section className="proof-strip reveal" aria-label="Personal highlights" style={{ "--i": 2 } as React.CSSProperties}>
-        {stats.map((stat) => (
-          <div className="proof-item" key={stat.label}>
+      <section className="oss-proof reveal" aria-label="Verified open source summary" style={{ "--i": 2 } as React.CSSProperties}>
+        {ossStats.map((stat) => (
+          <article key={stat.label}>
             <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
+            <div>
+              <span>{stat.label}</span>
+              <small>{stat.detail}</small>
+            </div>
+          </article>
         ))}
       </section>
 
-      <section className="dossier section-rule" id="about" data-scroll-reveal>
-        <header className="section-heading">
-          <h2>A working profile</h2>
+      <section className="open-source-section" id="open-source">
+        <header className="section-intro" data-scroll-reveal>
+          <p className="command-line"><span>$</span> git log --open-source</p>
+          <h2>Upstream work that shipped.</h2>
           <p>
-            I build web products from the persistence and service layers outward:
-            data models, APIs, authentication, workers, caching, tests, and the
-            responsive interfaces that make those systems useful.
+            Twenty merged pull requests across the verified set, led by sustained
+            contributions to Alibaba OpenCodeReview and followed by CNCF,
+            Kubernetes, Apache, observability, and SRE work.
           </p>
         </header>
 
-        <div className="focus-list" id="experience">
-          {aboutCards.map((area) => {
-            const Icon = area.icon;
-            return (
-              <article className="focus-item" key={area.title}>
-                <Icon aria-hidden="true" size={21} />
-                <h3>{area.title}</h3>
-                <p>{area.text}</p>
-              </article>
-            );
-          })}
+        <div className="oss-timeline" data-scroll-reveal>
+          {ossTimeline.map((organization) => (
+            <article className="timeline-item" key={organization.name}>
+              <div className="timeline-rail" aria-hidden="true">
+                <Image
+                  className="timeline-logo"
+                  src={withBasePath(organization.logo)}
+                  alt=""
+                  width={80}
+                  height={80}
+                />
+                <span className="timeline-line" />
+              </div>
+              <div className="timeline-content">
+                <span className="timeline-date">{organization.category}</span>
+                <h3>
+                  <a href={organization.repositoryUrl} target="_blank" rel="noreferrer">
+                    {organization.name} <ArrowUpRight aria-hidden="true" size={15} />
+                  </a>
+                </h3>
+                <p className="timeline-role">{organization.role}</p>
+                <p className="timeline-summary">{organization.summary}</p>
+                <ul className="timeline-prs">
+                  {organization.pullRequests.map((pullRequest) => (
+                    <li key={pullRequest.id}>
+                      <a href={pullRequest.href} target="_blank" rel="noreferrer">
+                        <span>{pullRequest.title}</span>
+                        <code>[PR #{pullRequest.id}]</code>
+                        <StatusMark status={pullRequest.status} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
+
+        <details className="activity-ledger" data-scroll-reveal>
+          <summary>
+            <span>
+              <Code2 aria-hidden="true" size={18} /> Complete verified activity ledger
+            </span>
+            <small>30 authored PRs · merged, open, and closed kept distinct</small>
+          </summary>
+          <div className="ledger-head" aria-hidden="true">
+            <span>PR</span><span>Repository</span><span>Contribution</span><span>Status</span>
+          </div>
+          <div className="ledger-body">
+            {ossActivityLedger.map((pullRequest) => (
+              <a href={pullRequest.href} target="_blank" rel="noreferrer" key={`${pullRequest.repository}-${pullRequest.id}`}>
+                <span>#{pullRequest.id}</span>
+                <span>{pullRequest.repository}</span>
+                <strong>{pullRequest.title}</strong>
+                <StatusMark status={pullRequest.status} />
+              </a>
+            ))}
+          </div>
+        </details>
       </section>
 
-      <section className="work-section section-rule" id="projects">
-        <header className="section-heading work-heading">
-          <div>
-            <p className="section-note">Selected engineering · 2024—2026</p>
-            <h2>Backend-led products and systems.</h2>
-          </div>
+      <section className="projects-section" id="projects">
+        <header className="section-intro" data-scroll-reveal>
+          <p className="command-line"><span>$</span> ls ./selected-work</p>
+          <h2>Products built end to end.</h2>
           <p>
-            The primary work is full-stack and backend engineering: distributed
-            workers, production-minded APIs, database-backed services, and web
-            interfaces. Algorithm and ML work follows as supporting range.
+            Open source proves I can work inside established systems. These projects
+            show how I design and ship complete ones.
           </p>
         </header>
 
-        <div className="project-index" aria-label="Selected projects">
+        <div className="project-list">
           {featuredProjects.map((project, index) => (
-            <article
-              className={`project-folio project-${project.visual}`}
-              key={project.name}
-              data-scroll-reveal
-            >
-              {project.image ? (
-                <figure className="project-media project-image">
+            <article className="project-entry" key={project.name} data-scroll-reveal>
+              <figure className="project-media">
+                {project.image ? (
                   <Image
-                    className="project-screenshot"
                     src={withBasePath(project.image)}
-                    alt={`${project.name} project screenshot`}
-                    width={1920}
-                    height={1080}
-                    sizes="(min-width: 40rem) 45vw, 100vw"
+                    alt={`${project.name} interface`}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 60rem) 48vw, 100vw"
                   />
-                </figure>
-              ) : (
-                <ProjectVisual type={project.visual} />
-              )}
-              <div className="folio-content">
-                <div className="folio-heading">
-                  <span className="folio-number">{String(index + 1).padStart(2, "0")}</span>
+                ) : null}
+              </figure>
+              <div className="project-copy">
+                <div className="project-heading">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <div>
-                    <p>{project.repo}</p>
+                    <small>{project.repo}</small>
                     <h3>{project.name}</h3>
                   </div>
                 </div>
-
-                <p className="folio-description">{project.description}</p>
-
-                <ul className="impact-list">
-                  {project.impact.map((impact) => (
-                    <li key={impact}>{impact}</li>
-                  ))}
+                <p>{project.description}</p>
+                <ul>
+                  {project.impact.map((impact) => <li key={impact}>{impact}</li>)}
                 </ul>
-
-                <div className="tag-list" aria-label={`${project.name} technologies`}>
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
+                <div className="tag-row" aria-label={`${project.name} technologies`}>
+                  {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
-
-                <div className="folio-links">
+                <div className="project-links">
                   <a href={project.sourceUrl} target="_blank" rel="noreferrer">
-                    <Code2 aria-hidden="true" size={17} /> Source
+                    <Code2 aria-hidden="true" size={16} /> Source
                   </a>
                   {project.demoUrl ? (
                     <a href={project.demoUrl} target="_blank" rel="noreferrer">
-                      View project <ArrowUpRight aria-hidden="true" size={16} />
+                      Open project <ArrowUpRight aria-hidden="true" size={15} />
                     </a>
                   ) : null}
                 </div>
@@ -192,49 +305,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="record-section section-rule" id="achievements" data-scroll-reveal>
-        <header className="section-heading">
-          <h2>A record of the work</h2>
-          <p>
-            Competitive programming and academic consistency lead this record.
-            AI competitions remain here as evidence of range, not as the portfolio&apos;s
-            primary engineering identity.
-          </p>
+      <section className="about-section" id="about">
+        <header className="section-intro" data-scroll-reveal>
+          <p className="command-line"><span>$</span> cat engineering.yaml</p>
+          <h2>What I work with.</h2>
         </header>
-
-        <div className="record-table">
-          {achievements.map((achievement) => {
-            const Icon = achievement.icon;
-            return (
-              <article className="record-row" key={achievement.title}>
-                <div className="record-mark">
-                  <Icon aria-hidden="true" size={19} />
-                  <strong>{achievement.metric}</strong>
-                </div>
-                <div>
-                  <p>{achievement.label}</p>
-                  <h3>{achievement.title}</h3>
-                </div>
-                <p>{achievement.description}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="tools-section section-rule" id="skills" data-scroll-reveal>
-        <header className="section-heading compact-heading">
-          <h2>Tools of practice</h2>
-          <p>Backend and full-stack tools first, grouped by how I ship software.</p>
-        </header>
-
-        <div className="tool-ledger">
+        <div className="skills-matrix" data-scroll-reveal>
           {skillGroups.map((group) => {
             const Icon = group.icon;
             return (
               <article key={group.title}>
-                <div className="tool-title">
-                  <Icon aria-hidden="true" size={18} />
+                <div>
+                  <Icon aria-hidden="true" size={17} />
                   <h3>{group.title}</h3>
                 </div>
                 <p>{group.items.join(" · ")}</p>
@@ -242,43 +324,47 @@ export default function HomePage() {
             );
           })}
         </div>
-      </section>
 
-      <section className="education-section section-rule" id="education">
-        <div>
-          <p className="section-note">Education</p>
-          <h2>{education.school}</h2>
-        </div>
-        <div className="education-detail">
-          <h3>{education.degree}</h3>
-          <p>{education.details.join(" · ")}</p>
-          <p>{education.period}</p>
-        </div>
-      </section>
-
-      <footer className="dense-footer section-rule" id="contact" data-scroll-reveal>
-        <div className="footer-statement">
-          <p>For backend systems and full-stack product engineering, write directly.</p>
-          <a className="contact-email" href={`mailto:${profile.email}`}>
-            {profile.email} <Mail aria-hidden="true" size={20} />
-          </a>
-        </div>
-
-        <div className="footer-meta">
-          <p><MapPin aria-hidden="true" size={16} /> {profile.location}</p>
-          <div className="social-links">
-            {socialLinks.map((link) => {
-              const Icon = link.icon;
+        <div className="credentials-grid" data-scroll-reveal>
+          <div className="achievement-list" id="achievements">
+            <h3>Competitive and academic record</h3>
+            {achievements.map((achievement) => {
+              const Icon = achievement.icon;
               return (
-                <a href={link.href} key={link.label} target="_blank" rel="noreferrer">
-                  <Icon aria-hidden="true" size={17} /> {link.label}
-                </a>
+                <article key={achievement.title}>
+                  <Icon aria-hidden="true" size={18} />
+                  <strong>{achievement.metric}</strong>
+                  <div>
+                    <h4>{achievement.title}</h4>
+                    <p>{achievement.description}</p>
+                  </div>
+                </article>
               );
             })}
           </div>
-          <p className="colophon">
-            Full-stack engineering · backend systems · APIs · databases · distributed workers
-          </p>
+          <aside className="education-card">
+            <span>education</span>
+            <h3>{education.school}</h3>
+            <p>{education.degree}</p>
+            <p>{education.details.join(" · ")}</p>
+            <strong>{education.period}</strong>
+          </aside>
+        </div>
+      </section>
+
+      <footer className="site-footer" id="contact" data-scroll-reveal>
+        <div>
+          <p className="command-line"><span>$</span> contact --direct</p>
+          <h2>Let&apos;s build systems that hold up.</h2>
+          <a className="footer-email" href={`mailto:${profile.email}`}>
+            {profile.email} <ArrowUpRight aria-hidden="true" size={18} />
+          </a>
+        </div>
+        <div className="footer-meta">
+          <p><MapPin aria-hidden="true" size={15} /> {profile.location}</p>
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={withBasePath(profile.resume)} target="_blank" rel="noreferrer">Resume</a>
         </div>
       </footer>
     </main>
