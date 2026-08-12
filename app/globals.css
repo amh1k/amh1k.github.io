@@ -2,7 +2,7 @@
  * genre: modern-minimal · macrostructure: Long Document / Contribution Index
  * theme: custom midnight-ember, adapted from studied structural DNA
  * audience: recruiters and engineering teams · use: inspect OSS and backend work
- * nav: N10 compact sticky · footer: Ft5 statement · enrichment: dot morph, OSS logo timeline, project screenshots
+ * nav: N10 compact sticky · footer: Ft5 statement · enrichment: command narrative, OSS logo timeline, project screenshots
  * contrast: pass (40–41) · slop: pass (42–49) · mobile: pass (34, 49–57)
  */
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
@@ -323,57 +323,10 @@ h4 {
   color: var(--color-amber);
 }
 
-.dot-morph {
-  display: grid;
-  gap: var(--space-xs);
-  width: min(100%, 36rem);
-  margin-block-start: var(--space-sm);
-}
-
-.dot-morph canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 520 / 220;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-media);
-  background:
-    radial-gradient(circle at 50% 45%, color-mix(in oklch, var(--color-accent) 8%, transparent), transparent 58%),
-    color-mix(in oklch, var(--color-paper-2) 78%, transparent);
-  box-shadow: 0 0 2.5rem color-mix(in oklch, var(--color-accent) 10%, transparent);
-}
-
-.dot-morph p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  color: var(--color-faint);
-  font-size: var(--text-xs);
-}
-
-.dot-morph strong {
-  color: var(--color-accent);
-  animation: caption-enter var(--dur-long) var(--ease-out);
-}
-
-@keyframes caption-enter {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-3xs));
-  }
-}
-
-.hero-profile {
-  display: grid;
-  width: min(100%, 22rem);
-  justify-self: center;
-  gap: var(--space-sm);
-}
-
-.portrait-frame {
+.command-narrative {
   position: relative;
-  width: min(72vw, 17rem);
-  margin: 0 auto;
+  width: min(100%, 36rem);
+  justify-self: center;
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-media);
   overflow: clip;
@@ -381,42 +334,193 @@ h4 {
   box-shadow: var(--shadow-card);
 }
 
-.portrait-frame::after {
+.command-narrative::before {
   position: absolute;
-  inset: var(--space-xs) calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) var(--space-xs);
-  z-index: calc(var(--z-base) * -1);
-  border: var(--rule-hair) solid var(--color-accent);
-  border-radius: inherit;
+  inset: 0 auto 0 0;
+  width: var(--rule-heavy);
+  background: linear-gradient(var(--color-accent), var(--color-cyan));
   content: "";
 }
 
-.portrait-frame img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(0.82) contrast(1.04);
-}
-
-.profile-readout {
-  display: grid;
-  gap: var(--space-2xs);
-  padding: var(--space-sm);
-  border-inline-start: var(--rule-heavy) solid var(--color-accent);
-  background: var(--color-paper-2);
-}
-
-.profile-readout p {
-  display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: var(--space-xs);
-  color: var(--color-muted);
+.command-narrative-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-faint);
   font-size: var(--text-xs);
 }
 
-.profile-readout span {
+.command-narrative-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.command-narrative-head i {
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  box-shadow: 0 0 var(--space-xs) currentColor;
+}
+
+.command-stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-height: 20rem;
+  padding: var(--space-lg);
+  background:
+    linear-gradient(var(--color-grid) var(--rule-hair), transparent var(--rule-hair)),
+    linear-gradient(90deg, var(--color-grid) var(--rule-hair), transparent var(--rule-hair));
+  background-size: var(--space-lg) var(--space-lg);
+}
+
+.typed-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.typed-command > span {
   color: var(--color-cyan);
+}
+
+.typed-command > strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.typed-command > i {
+  width: var(--space-3xs);
+  height: 1.1em;
+  background: var(--color-accent);
+}
+
+.command-output {
+  display: grid;
+  gap: var(--space-xs);
+  opacity: 0;
+  transform: translateY(var(--space-xs));
+  visibility: hidden;
+}
+
+.command-output.is-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity var(--dur-long) var(--ease-out),
+    transform var(--dur-long) var(--ease-out);
+}
+
+.command-output p {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding-block-end: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  opacity: 0;
+}
+
+.command-output.is-visible p {
+  animation: command-row var(--dur-long) var(--ease-out) forwards;
+  animation-delay: calc(var(--row) * var(--dur-stagger));
+}
+
+@keyframes command-row {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--space-xs) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.command-output p span {
+  color: var(--color-faint);
+  font-size: var(--text-xs);
+}
+
+.command-output p strong {
+  color: var(--color-ink-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.command-output > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  width: fit-content;
+  margin-block-start: var(--space-xs);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.command-output > a:hover {
+  color: var(--color-cyan);
+}
+
+.command-scenes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.command-scenes button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+  padding: var(--space-xs);
+  border: 0;
+  border-inline-end: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+.command-scenes button:nth-child(even) {
+  border-inline-end: 0;
+}
+
+.command-scenes button:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.command-scenes button:hover,
+.command-scenes button[aria-pressed="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.command-scenes button:active {
+  background: var(--color-paper);
+}
+
+.command-scenes button span {
+  color: var(--color-accent);
 }
 
 .oss-proof {
@@ -1009,12 +1113,19 @@ html[data-reveal-ready="true"] [data-scroll-reveal] {
     display: inline;
   }
 
-  .hero-profile {
-    width: min(100%, 20rem);
+  .command-scenes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .portrait-frame {
-    width: 17rem;
+  .command-scenes button,
+  .command-scenes button:nth-child(even),
+  .command-scenes button:nth-last-child(-n + 2) {
+    border-inline-end: var(--rule-hair) solid var(--color-rule);
+    border-bottom: 0;
+  }
+
+  .command-scenes button:last-child {
+    border-inline-end: 0;
   }
 
   .oss-proof {
@@ -1105,18 +1216,14 @@ html[data-reveal-ready="true"] [data-scroll-reveal] {
 
 @media (min-width: 60rem) {
   .hero {
-    grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.6fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(24rem, 0.95fr);
     gap: var(--space-2xl);
     min-height: 37rem;
     padding-block: var(--space-xl) var(--space-3xl);
   }
 
-  .hero-profile {
+  .command-narrative {
     justify-self: end;
-  }
-
-  .portrait-frame {
-    width: 19rem;
   }
 
   .oss-proof {

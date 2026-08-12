@@ -8,7 +8,7 @@ import {
   MapPin,
   UserRound,
 } from "lucide-react";
-import { DotMorph } from "@/components/dot-morph";
+import { CommandNarrative } from "@/components/command-narrative";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
@@ -144,26 +144,9 @@ export default function HomePage() {
               <Mail aria-hidden="true" size={16} /> Email
             </a>
           </div>
-          <DotMorph />
         </div>
 
-        <aside className="hero-profile" aria-label="Profile summary">
-          <figure className="portrait-frame">
-            <Image
-              src={withBasePath("/images/profile.jpeg")}
-              alt="Portrait of Abdul Moiz Hussain"
-              width={512}
-              height={512}
-              sizes="(min-width: 60rem) 320px, (min-width: 40rem) 280px, 72vw"
-              priority
-            />
-          </figure>
-          <div className="profile-readout">
-            <p><span>focus</span> backend / distributed work</p>
-            <p><span>location</span> Karachi, Pakistan</p>
-            <p><span>status</span> open to engineering roles</p>
-          </div>
-        </aside>
+        <CommandNarrative />
       </section>
 
       <section className="oss-proof reveal" aria-label="Verified open source summary" style={{ "--i": 2 } as React.CSSProperties}>
