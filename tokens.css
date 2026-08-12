@@ -1,22 +1,22 @@
-/* Hallmark tokens · studied-DNA / technical contribution index */
+/* Hallmark tokens · custom midnight-ember / technical contribution index */
 :root {
-  --color-paper: oklch(18% 0.026 150);
-  --color-paper-2: oklch(22% 0.03 150);
-  --color-paper-3: oklch(27% 0.034 150);
-  --color-ink: oklch(93% 0.026 104);
-  --color-ink-2: oklch(84% 0.026 112);
-  --color-muted: oklch(72% 0.028 132);
-  --color-faint: oklch(58% 0.03 145);
-  --color-rule: oklch(37% 0.04 150);
-  --color-accent: oklch(76% 0.14 142);
-  --color-accent-strong: oklch(68% 0.15 142);
-  --color-accent-ink: oklch(17% 0.03 150);
-  --color-amber: oklch(81% 0.14 74);
-  --color-cyan: oklch(79% 0.1 218);
-  --color-red: oklch(72% 0.15 28);
-  --color-purple: oklch(75% 0.11 305);
-  --color-grid: oklch(70% 0.08 142 / 0.055);
-  --color-shadow: oklch(8% 0.02 150 / 0.32);
+  --color-paper: oklch(17% 0.035 255);
+  --color-paper-2: oklch(21% 0.043 253);
+  --color-paper-3: oklch(26% 0.052 250);
+  --color-ink: oklch(94% 0.018 83);
+  --color-ink-2: oklch(85% 0.025 81);
+  --color-muted: oklch(72% 0.035 245);
+  --color-faint: oklch(59% 0.045 247);
+  --color-rule: oklch(38% 0.06 248);
+  --color-accent: oklch(78% 0.16 58);
+  --color-accent-strong: oklch(70% 0.18 50);
+  --color-accent-ink: oklch(18% 0.04 255);
+  --color-amber: oklch(84% 0.14 84);
+  --color-cyan: oklch(78% 0.13 225);
+  --color-red: oklch(72% 0.17 30);
+  --color-purple: oklch(76% 0.1 285);
+  --color-grid: oklch(73% 0.08 230 / 0.055);
+  --color-shadow: oklch(7% 0.035 255 / 0.38);
   --color-transparent: transparent;
 
   --font-display: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
@@ -68,21 +68,21 @@
 }
 
 :root[data-theme="light"] {
-  --color-paper: oklch(96% 0.025 92);
-  --color-paper-2: oklch(92% 0.031 91);
-  --color-paper-3: oklch(87% 0.036 88);
-  --color-ink: oklch(23% 0.03 145);
-  --color-ink-2: oklch(31% 0.036 145);
-  --color-muted: oklch(39% 0.04 145);
-  --color-faint: oklch(48% 0.04 145);
-  --color-rule: oklch(72% 0.045 124);
-  --color-accent: oklch(42% 0.13 142);
-  --color-accent-strong: oklch(36% 0.13 142);
-  --color-accent-ink: oklch(97% 0.02 92);
-  --color-amber: oklch(46% 0.13 63);
-  --color-cyan: oklch(42% 0.1 218);
-  --color-red: oklch(48% 0.15 28);
-  --color-purple: oklch(47% 0.12 305);
-  --color-grid: oklch(40% 0.07 142 / 0.06);
-  --color-shadow: oklch(28% 0.03 145 / 0.12);
+  --color-paper: oklch(97% 0.018 83);
+  --color-paper-2: oklch(93% 0.026 81);
+  --color-paper-3: oklch(88% 0.035 79);
+  --color-ink: oklch(24% 0.05 255);
+  --color-ink-2: oklch(32% 0.055 252);
+  --color-muted: oklch(42% 0.055 248);
+  --color-faint: oklch(50% 0.05 245);
+  --color-rule: oklch(72% 0.055 238);
+  --color-accent: oklch(49% 0.17 40);
+  --color-accent-strong: oklch(42% 0.17 36);
+  --color-accent-ink: oklch(98% 0.015 83);
+  --color-amber: oklch(47% 0.14 65);
+  --color-cyan: oklch(43% 0.14 242);
+  --color-red: oklch(47% 0.17 28);
+  --color-purple: oklch(46% 0.11 285);
+  --color-grid: oklch(42% 0.08 235 / 0.055);
+  --color-shadow: oklch(25% 0.05 255 / 0.14);
 }
