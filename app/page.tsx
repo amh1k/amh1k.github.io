@@ -9,6 +9,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { CommandNarrative } from "@/components/command-narrative";
+import { DotMorph } from "@/components/dot-morph";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
@@ -144,6 +145,7 @@ export default function HomePage() {
               <Mail aria-hidden="true" size={16} /> Email
             </a>
           </div>
+          <DotMorph />
         </div>
 
         <CommandNarrative />
