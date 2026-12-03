@@ -2,7 +2,7 @@
 
 # Abdul Moiz Hussain — Portfolio
 
-A backend-first engineering portfolio built with Next.js and a custom Gruvbox-inspired visual system.
+A minimal engineering portfolio built with Next.js: black, white and one blue.
 
 [View the live portfolio](https://abdulmoizhussain.me) · [Report an issue](https://github.com/amh1k/portfolioMinimal/issues)
 
@@ -10,14 +10,13 @@ A backend-first engineering portfolio built with Next.js and a custom Gruvbox-in
 
 ## About the site
 
-This portfolio presents selected full-stack and backend engineering work through
-an editorial, responsive interface. It focuses on system design, APIs, real-time
-communication, databases, testing, and measurable engineering outcomes while
-keeping competitive programming and AI achievements as supporting experience.
+This portfolio presents backend work in Go and the MERN stack: experience,
+projects, open source contributions to GitLab Runner, writing, achievements,
+education and skills.
 
-The site includes light and dark Gruvbox themes, project screenshots, accessible
-theme controls, load and scroll transitions, responsive project layouts, and a
-static-export configuration suitable for serverless hosting.
+The isometric drawings are SVG generated in code. Merge request statuses come
+from GitLab's public API at build time, with `lib/merge-requests.snapshot.json`
+as the fallback. The deploy workflow also runs weekly so statuses stay current.
 
 ## Featured work
 
@@ -35,11 +34,9 @@ The portfolio currently highlights five projects:
 
 - Next.js 16 with the App Router
 - React 19 and TypeScript
-- Tailwind CSS 4
-- Lucide icons
-- Native CSS design tokens and responsive layouts
-- Intersection Observer for scroll reveals
-- Static export with unoptimized local images
+- Tailwind CSS 4 (base reset) and native CSS design tokens
+- Host Grotesk, self-hosted through `next/font`
+- Static export
 
 ## Run locally
 
@@ -60,17 +57,17 @@ npm run build
 ```
 
 `npm run build` generates a static export because `next.config.ts` uses
-`output: "export"`. Next.js image optimization is disabled to keep local project
-screenshots compatible with static hosting.
+`output: "export"`.
 
 ## Project structure
 
 ```text
 app/                       Page, metadata, favicon, and global styles
-components/                Theme control, project visuals, and scroll reveals
-lib/portfolio-data.ts      Profile, project, skill, and achievement content
-public/images/             Portrait and project screenshots
-tokens.css                 Gruvbox-inspired design tokens
+components/                Hero layers, project drawings, and merge request stack
+lib/portfolio-data.ts      Profile, experience, project, and achievement content
+lib/merge-requests.ts      GitLab Runner merge requests and their summaries
+lib/isometric.tsx          Shapes used by the drawings
+tokens.css                 Colours, type sizes, and spacing
 profile_readme.md          Separate GitHub profile README draft
 ```
 

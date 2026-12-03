@@ -1,0 +1,122 @@
+[
+  {
+    "iid": 8041,
+    "title": "test: cover request slot release before job execution",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/8041"
+  },
+  {
+    "iid": 8032,
+    "title": "fix: Classify container startup and secret configuration errors (closes #40235)",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/8032"
+  },
+  {
+    "iid": 8020,
+    "title": "Fix variable inheritance for postrelease triggers",
+    "state": "merged",
+    "draft": false,
+    "merged_at": "2026-12-03T10:29:13.765Z",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/8020"
+  },
+  {
+    "iid": 8019,
+    "title": "fix: Verify Job Router connectivity on boot (closes #39725)",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/8019"
+  },
+  {
+    "iid": 8018,
+    "title": "fix: Publish nested test fixture images (closes #40668)",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/8018"
+  },
+  {
+    "iid": 8017,
+    "title": "fix: Honor POSIX escaping in concrete jobs (closes #39670)",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/8017"
+  },
+  {
+    "iid": 7974,
+    "title": "fix: Repair Historical Release Links (closes #40245)",
+    "state": "closed",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7974"
+  },
+  {
+    "iid": 7965,
+    "title": "fix: Allow Docker Autoscaler suspension without state storage (closes #40213)",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7965"
+  },
+  {
+    "iid": 7900,
+    "title": "fix: Make Stable GitLab Releases Retryable (closes #40241)",
+    "state": "merged",
+    "draft": false,
+    "merged_at": "2026-11-24T04:25:47.705Z",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7900"
+  },
+  {
+    "iid": 7899,
+    "title": "Draft: Investigate missing pod-level resources in Kubernetes CI (#39531)",
+    "state": "opened",
+    "draft": true,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7899"
+  },
+  {
+    "iid": 7897,
+    "title": "fix: Retry missing service image test after Docker Hub resets (closes #39638)",
+    "state": "merged",
+    "draft": false,
+    "merged_at": "2026-11-23T09:48:55.415Z",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7897"
+  },
+  {
+    "iid": 7893,
+    "title": "fix: Reject terminal redirects during Vault secret reads (closes #40458)",
+    "state": "opened",
+    "draft": false,
+    "merged_at": null,
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7893"
+  },
+  {
+    "iid": 7891,
+    "title": "fix: Move feature flags docs generator into Mage (closes #38959)",
+    "state": "merged",
+    "draft": false,
+    "merged_at": "2026-11-21T06:43:15.345Z",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7891"
+  },
+  {
+    "iid": 7853,
+    "title": "fix: Allow Stable Bridge Job Failures (closes #40243)",
+    "state": "merged",
+    "draft": false,
+    "merged_at": "2026-11-20T09:27:25.749Z",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7853"
+  },
+  {
+    "iid": 7847,
+    "title": "fix: Preserve job PATH in helper environments (closes #40283)",
+    "state": "merged",
+    "draft": false,
+    "merged_at": "2026-11-17T17:41:01.198Z",
+    "web_url": "https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/7847"
+  }
+]
