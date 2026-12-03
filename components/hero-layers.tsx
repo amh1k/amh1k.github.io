@@ -14,7 +14,7 @@ const request = (iso: Isometric, layer: number) => (
 
 const layers: Array<{ labels: string[]; draw: (iso: Isometric, layer: number) => ReactNode }> = [
   {
-    labels: ["React"],
+    labels: ["React", "Next.js"],
     draw: (iso, layer) => [
       iso.flat(14, 14, 180, 24),
       iso.flat(14, 50, 44, 144),
@@ -61,7 +61,7 @@ export function HeroLayers() {
       className="hero-layers"
       viewBox="0 0 500 585"
       role="img"
-      aria-label="A request passing down through four layers: React, then Go and Node.js, then Redis and BullMQ, then PostgreSQL and MongoDB"
+      aria-label="A request passing down through four layers: React and Next.js, then Go and Node.js, then Redis and BullMQ, then PostgreSQL and MongoDB"
     >
       {/* Bottom layer first, so each layer covers the one below it. */}
       {layers
