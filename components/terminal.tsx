@@ -2,9 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { found, foundEggs } from "@/lib/eggs";
 import { education, profile, projects, work } from "@/lib/portfolio-data";
-import { eggs, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
 
 type Line = { kind: "in" | "out" | "err"; text: string };
@@ -24,7 +23,6 @@ const commands: Record<string, string> = {
   uptime: "how long this tab has been open",
   date: "the time where you are",
   history: "what you typed",
-  eggs: "easter eggs found so far",
   mail: "write me an email",
   resume: "open my resume",
   lights: "switch light and dark",
@@ -89,12 +87,12 @@ async function execute(raw: string, shell: Shell): Promise<void> {
       print(Object.entries(commands).map(([c, d]) => `${c.padEnd(14)} ${d}`).join("\n"));
       return;
     case "ls":
-      print([...routes.map((r) => `${r.label}/`), ...files].join("  "));
+      print([...routes.map((r) => r.href.replace(/\//g, "") || "home").map((r) => `${r}/`), ...files].join("  "));
       return;
     case "cd":
     case "open": {
       const target = arg.replace(/^[~./]+/, "").replace(/\/$/, "") || "home";
-      const route = routes.find((r) => r.label === target);
+      const route = routes.find((r) => r.label === target || r.href.replace(/\//g, "") === target);
       if (!route) return print(`cd: ${arg}: no such page. try ls`, "err");
       print(`GET ${route.href} 200`);
       shell.navigate(route.href);
@@ -117,7 +115,6 @@ async function execute(raw: string, shell: Shell): Promise<void> {
         const response = await fetch(url);
         if (!response.ok) return print(`curl: (22) The requested URL returned error: ${response.status}`, "err");
         print(JSON.stringify(await response.json(), null, 2));
-        found("curl");
       } catch {
         print("curl: (7) Failed to connect", "err");
       }
@@ -135,16 +132,6 @@ async function execute(raw: string, shell: Shell): Promise<void> {
     case "history":
       print([...shell.typed, line].map((t, i) => `${String(i + 1).padStart(4)}  ${t}`).join("\n"));
       return;
-    case "eggs": {
-      const done = foundEggs();
-      print(
-        [
-          `${done.length} of ${eggs.length} found.`,
-          ...eggs.map((egg) => `  [${done.includes(egg.id) ? "x" : " "}] ${done.includes(egg.id) ? egg.id : egg.hint}`),
-        ].join("\n"),
-      );
-      return;
-    }
     case "mail":
     case "hire":
       print(`opening mailto:${profile.email}`);
@@ -163,31 +150,6 @@ async function execute(raw: string, shell: Shell): Promise<void> {
     case "exit":
     case "logout":
       shell.close();
-      return;
-    case "sudo":
-      print("guest is not in the sudoers file. This incident will be reported.", "err");
-      found("sudo");
-      return;
-    case "rm":
-      print("rm: refusing to remove this website. it took a while.", "err");
-      return;
-    case "xyzzy":
-      print("Nothing happens. (you read the source. respect.)");
-      found("source");
-      return;
-    case "ping":
-      print("PONG");
-      return;
-    case "go":
-      print("go: this site is TypeScript. the Go lives in the projects: cd projects");
-      return;
-    case "npm":
-      print("up to date, audited 0 packages in 0s. this page ships no node_modules.");
-      return;
-    case "vim":
-    case "emacs":
-    case "nano":
-      print(`${name}: not installed. good news: you can’t get stuck in it.`);
       return;
     default:
       print(`${name}: command not found. try help`, "err");
@@ -215,7 +177,6 @@ export function Terminal() {
     if (!node || node.open) return;
     node.showModal();
     input.current?.focus();
-    found("terminal");
   }, []);
 
   useEffect(() => {

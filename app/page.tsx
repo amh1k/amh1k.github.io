@@ -11,6 +11,11 @@ const pages = [
     label: "projects",
     text: "a multiplayer game server, an uptime monitor, a Go REST API, a compiler in the browser and an algorithms visualizer",
   },
+  {
+    href: "/open-source/",
+    label: "open source",
+    text: "changes I’ve sent to OpenEverest, GitLab Runner, Alibaba Open Code Review and others",
+  },
   { href: "/writing/", label: "writing", text: "a post on the OpenEverest blog" },
   { href: "/contact/", label: "contact", text: "how to reach me" },
   { href: "/colophon/", label: "colophon", text: "how this site is made, and its changelog" },

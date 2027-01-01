@@ -548,6 +548,53 @@ details > :not(summary) {
   margin-top: 0.1em;
 }
 
+/* Open source */
+
+.oss-table {
+  margin: 1em 0 0.5em;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.oss-table th,
+.oss-table td {
+  padding: 0.2em 0.9em 0.2em 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.oss-table thead th {
+  border-bottom: 1px solid currentColor;
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.oss-table td {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  text-align: right;
+}
+
+.changes li {
+  font-size: 0.95em;
+}
+
+.changes time,
+.status-open {
+  font-family: var(--mono);
+  font-size: 0.75em;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.status-open {
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--accent);
+  opacity: 1;
+}
+
 .email {
   margin: 0.4em 0;
   font-size: 1.3em;
@@ -558,7 +605,7 @@ details > :not(summary) {
   font-size: 0.75em;
 }
 
-/* HTTP pages: 404 and 418 */
+/* The 404 page */
 
 .http {
   margin: 0 0 1.2em;
@@ -566,12 +613,6 @@ details > :not(summary) {
   border-left: 3px solid var(--accent);
   border-radius: 0;
   font-size: 0.8em;
-}
-
-.teapot {
-  width: max-content;
-  background: none;
-  font-size: 0.9em;
 }
 
 /* Footer */
@@ -795,51 +836,6 @@ details > :not(summary) {
   font-size: 14px;
 }
 
-/* Easter egg: goroutines racing along the bottom of the window */
-
-.goroutines {
-  position: fixed;
-  inset: auto 0 0;
-  height: 3rem;
-  pointer-events: none;
-  z-index: 15;
-}
-
-.goroutines span {
-  position: absolute;
-  left: -1rem;
-  bottom: calc(0.3rem + var(--i) * 0.32rem);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--link);
-  animation: goroutine var(--speed) linear calc(var(--i) * 70ms) both;
-}
-
-@keyframes goroutine {
-  to {
-    transform: translateX(calc(100vw + 2rem));
-  }
-}
-
-/* Easter egg: the Konami code outlines every box, like devtools */
-
-.debug * {
-  outline: 1px dashed var(--accent) !important;
-  outline-offset: -1px;
-}
-
-.debug body::after {
-  content: "DEBUG=1";
-  position: fixed;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0.1em 0.5em;
-  background: var(--accent);
-  color: var(--paper);
-  font: 13px var(--mono);
-}
-
 /* Narrow desktops and tablets: the figure moves under the text. */
 
 @media (max-width: 1020px) {
@@ -967,12 +963,6 @@ details > :not(summary) {
     stroke-dasharray: 1;
     animation: request-travel 220ms ease-in both;
     animation-delay: calc(var(--step) * 380ms + 40ms);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .goroutines {
-    display: none;
   }
 }
 

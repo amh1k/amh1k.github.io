@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Courier_Prime, Tinos } from "next/font/google";
-import { Eggs } from "@/components/eggs";
+import { Shortcuts } from "@/components/shortcuts";
 import { Sidebar } from "@/components/sidebar";
 import { SiteFooter } from "@/components/site-footer";
 import { Terminal } from "@/components/terminal";
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
         </div>
         <Terminal />
-        <Eggs />
+        <Shortcuts />
       </body>
     </html>
   );

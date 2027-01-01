@@ -11,12 +11,11 @@ An old-school personal homepage built with Next.js: paper, ink, one blue and a s
 ## About the site
 
 The site presents backend work in Go and the MERN stack across a few small pages:
-home, about, work, projects, writing, contact and a colophon with the site's changelog.
+home, about, work, projects, open source, writing, contact and a colophon with the site's changelog.
 
 Every page is static HTML and reads fine without JavaScript. Collapsible sections
 use the browser's own `<details>`. JavaScript adds the extras: a terminal
-(backtick key), keyboard shortcuts (`?`), a light and dark switch, and a handful
-of easter eggs. Progress on the eggs is kept in `localStorage` only.
+(backtick key), keyboard shortcuts (`?`) and a light and dark switch.
 
 The site also serves a small static API at `/api/me.json` and `/api/projects.json`,
 generated from the same data as the pages, plus `/humans.txt` and `/robots.txt`.
@@ -58,18 +57,17 @@ npm run lint
 npm run build
 ```
 
-`npm run build` writes the static site to `out/`. A `postbuild` step then adds a
-note for people who view the page source, because React cannot render HTML comments.
+`npm run build` writes the static site to `out/`.
 
 ## Project structure
 
 ```text
-app/                       Pages, the 404 and 418 pages, API routes, metadata and styles
-components/                Sidebar, footer, terminal, easter eggs and drawings
+app/                       Pages, the 404 page, API routes, metadata and styles
+components/                Sidebar, footer, terminal, keyboard shortcuts and drawings
 lib/portfolio-data.ts      Profile, work, project, writing and achievement content
-lib/site.ts                Navigation, routes, easter egg list and footer proverbs
+lib/open-source.ts         Open source contributions, by project
+lib/site.ts                Navigation, routes and footer proverbs
 lib/isometric.tsx          Shapes used by the drawings
-scripts/postbuild.mjs      Adds the view-source note to exported pages
 tokens.css                 Colours, fonts and widths
 ```
 

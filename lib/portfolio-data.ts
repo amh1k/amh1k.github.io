@@ -226,7 +226,7 @@ export const news = [
 
 /** This site's own history, from its git log. */
 export const changelog = [
-  { date: "2027-01-01", text: "Rebuilt as an old-school homepage. Terminal, easter eggs, a static JSON API." },
+  { date: "2027-01-01", text: "Rebuilt as an old-school homepage, with a terminal, an open source page and a static JSON API." },
   { date: "2026-12-03", text: "Black, white and blue redesign around Go and MERN work, with isometric drawings." },
   { date: "2026-08-11", text: "Redesign around open source work, with a dark palette and an animated hero." },
   { date: "2026-07-16", text: "Backend-focused redesign with project showcases." },

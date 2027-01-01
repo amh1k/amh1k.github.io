@@ -2,31 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, type MouseEvent } from "react";
-import { found, openTerminal, toast } from "@/lib/eggs";
+import { openTerminal } from "@/lib/ui-events";
 import { profile } from "@/lib/portfolio-data";
 import { navItems } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
 
 const normalize = (path: string) => (path.endsWith("/") ? path : `${path}/`);
-
-// A token bucket, the same shape as the rate limiter in front of most APIs:
-// five tokens, one more every second.
-const CAPACITY = 5;
-const REFILL_PER_MS = 1 / 1000;
-
-function useRateLimiter() {
-  const bucket = useRef({ tokens: CAPACITY, last: 0 });
-  return () => {
-    const now = performance.now();
-    const state = bucket.current;
-    state.tokens = Math.min(CAPACITY, state.tokens + (now - state.last) * REFILL_PER_MS);
-    state.last = now;
-    if (state.tokens < 1) return Math.ceil((1 - state.tokens) / REFILL_PER_MS / 1000);
-    state.tokens -= 1;
-    return 0;
-  };
-}
 
 export function Logo() {
   return (
@@ -40,20 +21,10 @@ export function Logo() {
 
 export function Sidebar() {
   const pathname = normalize(usePathname() ?? "/");
-  const take = useRateLimiter();
-
-  const onLogoClick = (event: MouseEvent) => {
-    const retryAfter = take();
-    if (retryAfter === 0) return;
-    event.preventDefault();
-    toast(`429 Too Many Requests. Retry-After: ${retryAfter}`);
-    found("ratelimit");
-  };
-
   return (
     <nav className="sidebar" aria-label="Site">
       <header>
-        <Link href="/" className="logo-link" onClick={onLogoClick} aria-label="Home">
+        <Link href="/" className="logo-link" aria-label="Home">
           <Logo />
         </Link>
         <p className="sidebar-name">{profile.name}</p>

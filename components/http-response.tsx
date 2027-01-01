@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { found } from "@/lib/eggs";
 import { routes } from "@/lib/site";
-import type { EggId } from "@/lib/site";
 
 function distance(a: string, b: string) {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -20,10 +18,10 @@ function distance(a: string, b: string) {
   return row[b.length];
 }
 
-type Props = { status: number; reason: string; egg: EggId; children?: React.ReactNode };
+type Props = { status: number; reason: string; children?: React.ReactNode };
 
 /** A page that introduces itself the way a server would. */
-export function HttpResponse({ status, reason, egg, children }: Props) {
+export function HttpResponse({ status, reason, children }: Props) {
   const [request, setRequest] = useState<{ path: string; date: string; guess?: (typeof routes)[number] }>();
 
   useEffect(() => {
@@ -31,7 +29,6 @@ export function HttpResponse({ status, reason, egg, children }: Props) {
     const path = location.pathname;
     const word = path.replace(/\//g, "").toLowerCase();
     const guess = [...routes]
-      .filter((route) => route.label !== "teapot")
       .sort((a, b) => distance(word, a.label) - distance(word, b.label))[0];
     // The path and time only exist in the browser, so they are filled in after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -40,11 +37,10 @@ export function HttpResponse({ status, reason, egg, children }: Props) {
       date: new Date().toUTCString(),
       guess: status === 404 && word && distance(word, guess.label) <= 3 ? guess : undefined,
     });
-    found(egg);
     return () => {
       delete document.documentElement.dataset.status;
     };
-  }, [status, egg]);
+  }, [status]);
 
   return (
     <>

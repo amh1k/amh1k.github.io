@@ -3,6 +3,7 @@ export const navItems = [
   { label: "about", href: "/about/" },
   { label: "work", href: "/work/" },
   { label: "projects", href: "/projects/" },
+  { label: "open source", href: "/open-source/" },
   { label: "writing", href: "/writing/" },
   { label: "contact", href: "/contact/" },
 ];
@@ -11,28 +12,7 @@ export const navItems = [
 export const routes = [
   ...navItems,
   { label: "colophon", href: "/colophon/" },
-  { label: "teapot", href: "/teapot/" },
 ];
-
-/** Shown when you run `eggs` in the terminal. Hints stay vague on purpose. */
-export const eggs = [
-  { id: "terminal", hint: "backtick opens a door" },
-  { id: "help", hint: "ask the keyboard a question" },
-  { id: "console", hint: "developers keep their own console" },
-  { id: "source", hint: "the source has a secret word" },
-  { id: "sudo", hint: "ask for more than you are allowed" },
-  { id: "curl", hint: "this site has an API" },
-  { id: "konami", hint: "a very old cheat code" },
-  { id: "ratelimit", hint: "click the logo like you mean it" },
-  { id: "goroutines", hint: "type the name of a language" },
-  { id: "npm", hint: "type the name of a package manager" },
-  { id: "teapot", hint: "ask for coffee" },
-  { id: "notfound", hint: "go somewhere that does not exist" },
-  { id: "idle", hint: "leave, then come back" },
-  { id: "print", hint: "some people still use paper" },
-] as const;
-
-export type EggId = (typeof eggs)[number]["id"];
 
 export const proverbs = [
   { text: "Don’t communicate by sharing memory; share memory by communicating.", by: "Rob Pike" },
