@@ -31,7 +31,7 @@ export default function HomePage() {
         <div>
           <p>
             Hi. I build APIs, real-time systems and background workers, and the React interfaces that
-            use them.
+            use them. I write Go, Python, TypeScript and JavaScript.
           </p>
           <p>
             Right now I’m the primary developer of{" "}
@@ -47,7 +47,7 @@ export default function HomePage() {
         </div>
         <Figure
           number={1}
-          caption="A request on its way down the stack I work in: React and Next.js, then Go and Node.js, then Redis and BullMQ, then PostgreSQL and MongoDB."
+          caption="A request on its way down: from the page, through the API and a queue, to the database."
         >
           <HeroLayers />
         </Figure>

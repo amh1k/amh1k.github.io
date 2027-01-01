@@ -12,9 +12,9 @@ const request = (iso: Isometric, layer: number) => (
   </g>
 );
 
-const layers: Array<{ labels: string[]; draw: (iso: Isometric, layer: number) => ReactNode }> = [
+const layers: Array<{ label: string; draw: (iso: Isometric, layer: number) => ReactNode }> = [
   {
-    labels: ["React", "Next.js"],
+    label: "the page",
     draw: (iso, layer) => [
       iso.flat(14, 14, 180, 24),
       iso.flat(14, 50, 44, 144),
@@ -25,7 +25,7 @@ const layers: Array<{ labels: string[]; draw: (iso: Isometric, layer: number) =>
     ],
   },
   {
-    labels: ["Go", "Node.js"],
+    label: "the API",
     draw: (iso, layer) => [
       request(iso, layer),
       iso.box(124, 24, 60, 60, 36),
@@ -33,20 +33,19 @@ const layers: Array<{ labels: string[]; draw: (iso: Isometric, layer: number) =>
     ],
   },
   {
-    labels: ["Redis", "BullMQ"],
-    draw: (iso, layer) =>
-      [12, 51, 90, 129, 168].map((x) =>
-        x === 90 ? (
-          <g key="request" className="request-node" style={step(layer)}>
-            {iso.box(x, 90, 28, 28, 14, "blue")}
-          </g>
-        ) : (
-          iso.box(x, 90, 28, 28, 14)
-        ),
-      ),
+    label: "a queue",
+    // A tray of jobs waiting their turn; the request is the one being picked up.
+    draw: (iso, layer) => [
+      iso.box(12, 72, 184, 64, 8),
+      iso.box(24, 86, 36, 36, 20, "ink", 8),
+      <g key="request" className="request-node" style={step(layer)}>
+        {iso.box(86, 86, 36, 36, 20, "blue", 8)}
+      </g>,
+      iso.box(148, 86, 36, 36, 20, "ink", 8),
+    ],
   },
   {
-    labels: ["PostgreSQL", "MongoDB"],
+    label: "the database",
     draw: (iso, layer) => [
       request(iso, layer),
       iso.cylinder(154, 54, 32, 40),
@@ -59,18 +58,18 @@ export function HeroLayers() {
   return (
     <svg
       className="hero-layers"
-      viewBox="0 0 500 585"
+      viewBox="0 0 540 585"
       role="img"
-      aria-label="A request passing down through four layers: React and Next.js, then Go and Node.js, then Redis and BullMQ, then PostgreSQL and MongoDB"
+      aria-label="A request passing down through four layers: the page, the API, a queue and the database"
     >
       {/* Bottom layer first, so each layer covers the one below it. */}
       {layers
         .map((layer, index) => {
           const originY = 8 + index * LAYER_GAP;
           const iso = createIsometric(originY);
-          const target = originY + 78 - (index === 2 ? 14 : 0);
+          const target = originY + 78 - (index === 2 ? 28 : 0);
           return (
-            <g key={layer.labels[0]}>
+            <g key={layer.label}>
               {iso.plate()}
               {layer.draw(iso, index)}
               {index > 0 ? (
@@ -81,15 +80,9 @@ export function HeroLayers() {
                   d={`M182 ${originY - 40}V${target}`}
                 />
               ) : null}
-              {layer.labels.map((label, row) => (
-                <text
-                  key={label}
-                  x={384}
-                  y={originY + 84 + (row - (layer.labels.length - 1) / 2) * 23}
-                >
-                  {label}
-                </text>
-              ))}
+              <text x={384} y={originY + 84}>
+                {layer.label}
+              </text>
             </g>
           );
         })
