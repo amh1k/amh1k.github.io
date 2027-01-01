@@ -143,7 +143,7 @@ export const projects: Project[] = [
     period: "April to June 2026",
     links: [
       { label: "source", href: "https://github.com/amh1k/DurinsCode" },
-      { label: "live demo", href: "https://abdulmoizhussain.me/DurinsCode/" },
+      { label: "live demo", href: "https://abdulmoizhussain.com/DurinsCode/" },
     ],
     drawing: "durin",
     points: [

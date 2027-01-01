@@ -4,7 +4,7 @@
 
 **Backend-first full-stack engineer** building reliable APIs, real-time systems, and product-ready web applications.
 
-[Portfolio](https://abdulmoizhussain.me) · [LinkedIn](https://www.linkedin.com/in/abdulmoizhussain) · [Email](mailto:abdulmoizx97@gmail.com) · [LeetCode](https://leetcode.com/u/abdulmoizx97/) · [Codeforces](https://codeforces.com/profile/amh1k)
+[Portfolio](https://abdulmoizhussain.com) · [LinkedIn](https://www.linkedin.com/in/abdulmoizhussain) · [Email](mailto:abdulmoizx97@gmail.com) · [LeetCode](https://leetcode.com/u/abdulmoizx97/) · [Codeforces](https://codeforces.com/profile/amh1k)
 
 </div>
 

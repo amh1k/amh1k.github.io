@@ -13,7 +13,7 @@ export function GET() {
       linkedin: profile.linkedin,
       codeforces: profile.codeforces,
       leetcode: profile.leetcode,
-      resume: `https://abdulmoizhussain.me${profile.resume}`,
+      resume: `https://abdulmoizhussain.com${profile.resume}`,
     },
     work: work.map(({ organization, title, period }) => ({ organization, title, period })),
     education,

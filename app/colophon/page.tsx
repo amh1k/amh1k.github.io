@@ -9,7 +9,7 @@ export default function ColophonPage() {
       <h1>Colophon</h1>
       <p>
         This site is a Next.js static export: every page is plain HTML built ahead of time and served
-        by GitHub Pages at abdulmoizhussain.me. It reads fine with JavaScript turned off. JavaScript
+        by GitHub Pages at abdulmoizhussain.com. It reads fine with JavaScript turned off. JavaScript
         only adds the extras: a terminal on the backtick key, keyboard shortcuts on ? and a
         light and dark switch.
       </p>

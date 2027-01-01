@@ -1017,7 +1017,7 @@ details > :not(summary) {
   }
 
   main::after {
-    content: "Printed from abdulmoizhussain.me. The resume is at abdulmoizhussain.me/abdul-moiz-resume.pdf.";
+    content: "Printed from abdulmoizhussain.com. The resume is at abdulmoizhussain.com/abdul-moiz-resume.pdf.";
     display: block;
     margin-top: 2em;
     font-size: 0.8em;

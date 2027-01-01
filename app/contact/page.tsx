@@ -64,7 +64,7 @@ export default function ContactPage() {
 
       <h2>For machines</h2>
       <pre>
-        <code>curl https://abdulmoizhussain.me/api/me.json</code>
+        <code>curl https://abdulmoizhussain.com/api/me.json</code>
       </pre>
     </>
   );

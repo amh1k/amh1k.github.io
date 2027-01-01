@@ -28,7 +28,7 @@ const description =
   "Backend engineer working in Go and the MERN stack. APIs, real-time systems, background workers and the React interfaces that use them.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://abdulmoizhussain.me"),
+  metadataBase: new URL("https://abdulmoizhussain.com"),
   title: { default: title, template: "%s | Abdul Moiz Hussain" },
   description,
   openGraph: { title, description, url: "/", type: "website" },

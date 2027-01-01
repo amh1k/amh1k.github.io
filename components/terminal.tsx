@@ -8,7 +8,7 @@ import { toggleTheme } from "@/lib/theme";
 
 type Line = { kind: "in" | "out" | "err"; text: string };
 
-const PROMPT = "guest@abdulmoizhussain.me:~$";
+const PROMPT = "guest@abdulmoizhussain.com:~$";
 const loadedAt = typeof performance !== "undefined" ? performance.timeOrigin : 0;
 
 const files = ["about.txt", "work.txt", "projects.txt", "resume.pdf", "api/me.json", "api/projects.json"];
@@ -236,7 +236,7 @@ export function Terminal() {
   return (
     <dialog ref={dialog} className="terminal" aria-label="Terminal">
       <div className="terminal-bar">
-        <span>guest@abdulmoizhussain.me</span>
+        <span>guest@abdulmoizhussain.com</span>
         <button type="button" onClick={() => dialog.current?.close()} aria-label="Close terminal">
           [x]
         </button>

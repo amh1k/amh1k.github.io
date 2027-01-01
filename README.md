@@ -4,7 +4,7 @@
 
 An old-school personal homepage built with Next.js: paper, ink, one blue and a sidebar of buttons.
 
-[View the live site](https://abdulmoizhussain.me) · [Report an issue](https://github.com/amh1k/amh1k.github.io/issues)
+[View the live site](https://abdulmoizhussain.com) · [Report an issue](https://github.com/amh1k/amh1k.github.io/issues)
 
 </div>
 
@@ -74,7 +74,7 @@ tokens.css                 Colours, fonts and widths
 ## Deployment
 
 Pushing to `main` builds the site and deploys `out/` to GitHub Pages at
-abdulmoizhussain.me.
+abdulmoizhussain.com.
 
 ---
 
