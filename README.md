@@ -26,8 +26,8 @@ The isometric drawings are SVG generated in code.
 
 | Project | Focus |
 | --- | --- |
+| [Keepalive](https://kalive.dev) | Uptime monitoring from three cities: Go services on AWS Lambda, a TypeScript API, PostgreSQL with TimescaleDB, Redis and React |
 | [Mithril Tiles](https://github.com/amh1k/mithril-tiles) | Server-authoritative multiplayer game in Go with WebSockets, PostgreSQL and a Next.js frontend |
-| [Uptime Monitor](https://github.com/amh1k/keepalive-monitoring) | Node.js and Express uptime monitoring with Redis/BullMQ queues and a React dashboard |
 | [ScadrialAPI](https://github.com/amh1k/ScadrialAPI) | Go REST API with PostgreSQL, authentication, RBAC, migrations and tests |
 | [Durin’s Code](https://github.com/amh1k/DurinsCode) | Team C++17 compiler, ported to WebAssembly with a browser IDE and VM in TypeScript |
 | [Algorithmic Analysis](https://github.com/amh1k/Daa-Project) | C++ divide-and-conquer algorithms with a Next.js visualization layer |

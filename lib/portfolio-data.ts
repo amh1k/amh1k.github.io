@@ -90,6 +90,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "keepalive",
+    name: "Keepalive",
+    stack: "Go, TypeScript, Express, React, PostgreSQL, Redis, AWS Lambda",
+    aside: "uptime monitoring from three cities",
+    period: "March 2026 to now",
+    links: [
+      { label: "live site", href: "https://kalive.dev" },
+      { label: "source", href: "https://github.com/amh1k/keepalive-monitoring" },
+    ],
+    drawing: "uptime",
+    points: [
+      "Checks each site from Frankfurt, Virginia and Singapore at once. Two cities must fail for a round to count as down, and two down rounds in a row open an incident.",
+      "Go scheduler and evaluator, with probes on AWS Lambda that time DNS, connect, TLS and the first byte. Each verdict, incident and alert is saved in one PostgreSQL transaction.",
+      "Leader and standby copies elected with Postgres advisory locks, so a crashed leader is replaced at once. Alerts by email, Discord, Slack and signed webhooks, with retries.",
+      "An Express API streams live results to a React dashboard. The live site has a demo without sign-up: break a test site and watch the incident open.",
+    ],
+  },
+  {
     slug: "mithril-tiles",
     name: "Mithril Tiles",
     stack: "Go, Next.js, PostgreSQL, WebSockets",
@@ -103,20 +121,6 @@ export const projects: Project[] = [
     points: [
       "A server-authoritative game for five players per room. Room state is serialized through event loops, and players who reconnect get a snapshot.",
       "WebSockets are secured with one-time tickets, games are persisted in PostgreSQL, and there are 137+ Go and TypeScript tests.",
-    ],
-  },
-  {
-    slug: "uptime-monitor",
-    name: "Uptime Monitor",
-    stack: "Node.js, Express, React, Redis, BullMQ",
-    aside: "three strikes, then an incident",
-    period: "March to August 2026",
-    links: [{ label: "source", href: "https://github.com/amh1k/keepalive-monitoring" }],
-    drawing: "uptime",
-    points: [
-      "A Node.js and Express backend with 11 REST routes and unit, integration and end-to-end tests, plus a React dashboard.",
-      "Checks and alerts run on two separate Redis/BullMQ queues, with rate-limited checks and failure-threshold incidents.",
-      "Monitor URLs are protected against SSRF, and latency anomalies are flagged with a z-score.",
     ],
   },
   {

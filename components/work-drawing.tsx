@@ -12,6 +12,13 @@ const players = [0, 1, 2, 3, 4].map((index) => {
   };
 });
 
+// Frankfurt, Virginia and Singapore, drawn back to front.
+const cities = [
+  { x: 14, y: 14 },
+  { x: 14, y: 112 },
+  { x: 112, y: 14 },
+];
+
 const drawings = {
   mithril: {
     label: "Five players connected to one game room",
@@ -26,11 +33,11 @@ const drawings = {
     ],
   },
   uptime: {
-    label: "Four passing checks, then three failures that open an incident",
+    label: "Three cities check one site at the same time and vote on whether it is down",
     shapes: [
-      ...[30, 30, 30, 30, 3, 3, 3].map((height, index) => box(8 + index * 26, 50, 14, 48, height)),
-      line(171, 98, 171, 150),
-      box(154, 146, 34, 34, 16, "blue"),
+      ...cities.map(({ x, y }) => line(x + 15, y + 15, 152, 152)),
+      ...cities.map(({ x, y }) => box(x, y, 30, 30, 24)),
+      box(130, 130, 44, 44, 40, "blue"),
     ],
   },
   scadrial: {

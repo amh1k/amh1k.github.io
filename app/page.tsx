@@ -9,7 +9,7 @@ const pages = [
   {
     href: "/projects/",
     label: "projects",
-    text: "a multiplayer game server, an uptime monitor, a Go REST API, a compiler in the browser and an algorithms visualizer",
+    text: "an uptime monitor that checks from three cities, a multiplayer game server, a Go REST API, a compiler in the browser and an algorithms visualizer",
   },
   {
     href: "/open-source/",
