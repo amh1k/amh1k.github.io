@@ -91,3 +91,5 @@ export function WorkDrawing({ name }: { name: DrawingName }) {
     </svg>
   );
 }
+
+export const drawingLabel = (name: DrawingName) => drawings[name].label;

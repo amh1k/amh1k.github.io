@@ -3,112 +3,163 @@ import type { DrawingName } from "@/components/work-drawing";
 export const profile = {
   name: "Abdul Moiz Hussain",
   headline: "Backend engineer working in Go and the MERN stack.",
-  intro:
-    "I build APIs, real-time systems and background workers, and the React interfaces that use them. Most recently an LFX mentee at OpenEverest. Computer science at FAST NUCES in Karachi, graduating 2027.",
+  tagline: "backend engineer, Go and MERN",
   email: "abdulmoizx97@gmail.com",
   github: "https://github.com/amh1k",
-  gitlab: "https://gitlab.com/abdulmoizx97",
   linkedin: "https://www.linkedin.com/in/abdulmoizhussain",
+  codeforces: "https://codeforces.com/profile/amh1k",
+  leetcode: "https://leetcode.com/u/abdulmoizx97/",
   resume: "/abdul-moiz-resume.pdf",
+  location: "Karachi, Pakistan",
+  source: "https://github.com/amh1k/amh1k.github.io",
 };
 
-export const navItems = [
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Open source", href: "#open-source" },
-  { label: "Writing", href: "#writing" },
-];
+export type Link = { label: string; href: string };
 
-export const experience = [
+export type Role = {
+  organization: string;
+  note?: string;
+  title: string;
+  period: string;
+  place: string;
+  links?: Link[];
+  nested?: { title: string; period: string };
+  summary?: string;
+  points: string[];
+  more: string[];
+};
+
+export const work: Role[] = [
   {
-    organization: "LFX Mentorship, OpenEverest",
-    role: "Software engineering mentee",
-    period: "September to November 2026",
+    organization: "OpenEverest",
+    note: "CNCF Sandbox",
+    title: "Contributor and primary developer of Plugin Bench",
+    period: "August 2026 to present",
+    place: "Remote",
+    links: [
+      { label: "source", href: "https://github.com/openeverest/plugin-bench" },
+      {
+        label: "launch post",
+        href: "https://openeverest.io/blog/benchmark-databases-with-openeverest/",
+      },
+    ],
+    nested: {
+      title: "Software engineering mentee, LFX Mentorship",
+      period: "September to November 2026",
+    },
+    summary:
+      "Plugin Bench is a Go and React/TypeScript tool that runs database benchmarks as Kubernetes Jobs. I develop and maintain it, and review and merge its pull requests.",
     points: [
-      "Implemented authenticated asynchronous Go APIs and Kubernetes Job orchestration for database benchmarking.",
-      "Introduced a shared driver contract for workload preparation and structured metrics across PostgreSQL, MySQL, MongoDB and MariaDB.",
-      "Bounded concurrent runs with deadlines and resource and placement controls, with partial-creation rollback and Job and credential Secret cleanup.",
-      "Built AMD64/ARM64 image pipelines with database integration tests and versioned container and Helm publishing.",
+      "Built async run APIs that use the caller’s own token for credentials, cap concurrent runs, and return HTTP 429 when full.",
+      "Implemented the client-go Job lifecycle: per-run Secrets, node affinity, log collection, deadlines, rollback, and cleanup that is still attempted after timeouts.",
+      "Designed a driver interface that keeps benchmark tools out of the Kubernetes code, supporting pgbench, Sysbench, go-ycsb and HammerDB across PostgreSQL, MySQL, MongoDB and MariaDB.",
+    ],
+    more: [
+      "Automated GitHub Actions releases with integration tests, AMD64/ARM64 images and Helm chart publishing.",
+      "Added default TLS encryption to the MariaDB provider and typed backup and restore states to the core platform.",
     ],
   },
   {
     organization: "RoadGauge.ai",
-    role: "Backend engineering intern",
-    period: "July to August 2026",
+    title: "Backend engineering intern",
+    period: "July to November 2026",
+    place: "Remote",
     points: [
-      "Built JavaScript APIs with paginated endpoints for road surveys, processed measurements and generated reports.",
-      "Built CSV, KML and GPX ingestion pipelines to normalize geospatial data for measurement and reporting.",
-      "Developed asynchronous report generation on serverless Cloud Functions.",
+      "Contributed defect filtering and a validated multi-project endpoint to a NestJS and PostgreSQL backend.",
+      "Built a tested statistics API with MySQL aggregation, permission checks and input validation.",
+      "Developed project search with database pagination, stable ordering and parameterized queries.",
+    ],
+    more: [
+      "Fixed report filtering to match records on a composite key instead of a non-unique ID.",
+      "Developed paginated JavaScript APIs for survey data, processed measurements and reports.",
+      "Built CSV, KML and GPX ingestion pipelines and async report generation with Cloud Functions.",
     ],
   },
 ];
 
 export type Project = {
+  slug: string;
   name: string;
   stack: string;
+  aside: string;
   period?: string;
-  sourceUrl: string;
-  demoUrl?: string;
+  links: Link[];
   drawing: DrawingName;
   points: string[];
 };
 
 export const projects: Project[] = [
   {
+    slug: "mithril-tiles",
     name: "Mithril Tiles",
-    stack: "Go, Next.js",
+    stack: "Go, Next.js, PostgreSQL, WebSockets",
+    aside: "one event loop per room",
     period: "June to July 2026",
-    sourceUrl: "https://github.com/amh1k/mithril-tiles",
-    demoUrl: "https://mithril-tiles.vercel.app/",
+    links: [
+      { label: "source", href: "https://github.com/amh1k/mithril-tiles" },
+      { label: "live demo", href: "https://mithril-tiles.vercel.app/" },
+    ],
     drawing: "mithril",
     points: [
-      "Built a server-authoritative game for 5 players per room, serializing shared state through event loops and channels over WebSockets.",
-      "Secured WebSockets with sessions and one-time tickets, persisted games in PostgreSQL, and covered auth and gameplay with 137+ Go and TypeScript tests.",
+      "A server-authoritative game for five players per room. Room state is serialized through event loops, and players who reconnect get a snapshot.",
+      "WebSockets are secured with one-time tickets, games are persisted in PostgreSQL, and there are 137+ Go and TypeScript tests.",
     ],
   },
   {
+    slug: "uptime-monitor",
     name: "Uptime Monitor",
-    stack: "Node.js, React",
-    period: "March to May 2026",
-    sourceUrl: "https://github.com/amh1k/keepalive-monitoring",
+    stack: "Node.js, Express, React, Redis, BullMQ",
+    aside: "three strikes, then an incident",
+    period: "March to August 2026",
+    links: [{ label: "source", href: "https://github.com/amh1k/keepalive-monitoring" }],
     drawing: "uptime",
     points: [
-      "Built a Node.js and Express backend with 11 API routes for uptime, latency, SSL expiry and incidents, plus a React dashboard.",
-      "Implemented Redis/BullMQ check and notification pipelines, rate-limited to 10 jobs per second, with three-failure incident thresholds.",
-      "Verified it with 37 Vitest tests: 21 unit, 13 integration and 3 end-to-end.",
+      "A Node.js and Express backend with 11 REST routes and unit, integration and end-to-end tests, plus a React dashboard.",
+      "Checks and alerts run on two separate Redis/BullMQ queues, with rate-limited checks and failure-threshold incidents.",
+      "Monitor URLs are protected against SSRF, and latency anomalies are flagged with a z-score.",
     ],
   },
   {
+    slug: "scadrial-api",
     name: "ScadrialAPI",
     stack: "Go, PostgreSQL",
-    sourceUrl: "https://github.com/amh1k/ScadrialAPI",
+    aside: "tokens at the gate",
+    links: [{ label: "source", href: "https://github.com/amh1k/ScadrialAPI" }],
     drawing: "scadrial",
     points: [
-      "Built a Go REST API with token authentication and role-based authorization.",
-      "Documented endpoints with Swagger, with migration-driven database setup and end-to-end tests.",
+      "A Go REST API with token authentication and role-based authorization.",
+      "Endpoints documented with Swagger, with migration-driven database setup and end-to-end tests.",
     ],
   },
   {
+    slug: "durins-code",
     name: "Durin’s Code",
-    stack: "C++, WebAssembly",
+    stack: "C++17, WebAssembly, TypeScript",
+    aside: "a compiler that runs in a tab",
     period: "April to June 2026",
-    sourceUrl: "https://github.com/amh1k/DurinsCode",
-    demoUrl: "https://amh1k.github.io/DurinsCode/",
+    links: [
+      { label: "source", href: "https://github.com/amh1k/DurinsCode" },
+      { label: "live demo", href: "https://abdulmoizhussain.me/DurinsCode/" },
+    ],
     drawing: "durin",
     points: [
-      "Built a C++17 compiler and VM with two-pass semantic analysis, three-address code optimization and JSON bytecode.",
-      "Compiled the toolchain to WebAssembly for a browser TypeScript IDE, validated with 49 automated tests.",
+      "A three-person C++17 compiler project. I owned the lexer and the recursive-descent parser, with their tests.",
+      "I ported the team’s compiler to WebAssembly and built its browser IDE and VM in TypeScript.",
     ],
   },
   {
+    slug: "algorithms",
     name: "Algorithmic Analysis and Visualization",
     stack: "C++, TypeScript, Next.js",
-    sourceUrl: "https://github.com/amh1k/Daa-Project",
-    demoUrl: "https://huggingface.co/spaces/amh1k/daa-algorithm-visualizer",
+    aside: "divide, then conquer",
+    links: [
+      { label: "source", href: "https://github.com/amh1k/Daa-Project" },
+      { label: "live demo", href: "https://huggingface.co/spaces/amh1k/daa-algorithm-visualizer" },
+    ],
     drawing: "algorithms",
     points: [
-      "Built 13+ algorithms in C++, including Karatsuba and Closest Pair, with a dashboard that visualizes recursive state changes.",
-      "Validated complexity with 40+ automated benchmarks on 1k+ datasets.",
+      "13+ algorithms in C++, including Karatsuba and Closest Pair, with a dashboard that visualizes recursive state changes.",
+      "Complexity validated with 40+ automated benchmarks on 1k+ datasets.",
     ],
   },
 ];
@@ -116,8 +167,9 @@ export const projects: Project[] = [
 export type Post = {
   title: string;
   url: string;
+  venue: string;
+  date: string;
   summary: string;
-  published: string;
   drawing: DrawingName;
 };
 
@@ -125,50 +177,58 @@ export const posts: Post[] = [
   {
     title: "Introducing Plugin Bench: Database Benchmarking in OpenEverest",
     url: "https://openeverest.io/blog/benchmark-databases-with-openeverest/",
+    venue: "the OpenEverest blog",
+    date: "2026-11-24",
     summary:
       "An extensible plugin for configuring, running and reviewing database benchmarks inside OpenEverest.",
-    published: "Published on the OpenEverest blog, November 24, 2026.",
     drawing: "benchmark",
   },
 ];
 
 export const achievements = [
-  {
-    title: "Competitive programming",
-    points: [
-      "Qualified for ICPC Regionals.",
-      "3rd place, Coders Cup 2025.",
-      "Solved 700+ problems across Codeforces, LeetCode and AtCoder. Codeforces Pupil.",
-    ],
-  },
-  {
-    title: "AI competitions",
-    points: [
-      "Champion, AI Grand Prix (Procom 2026), among 50+ teams.",
-      "4th place, AI Got Talent (DevDay 2026), with a sentiment ensemble achieving 0.986 F1.",
-    ],
-  },
+  "Qualified for ICPC Regionals.",
+  "3rd place, Coders Cup 2025.",
+  "700+ problems solved. Pupil on Codeforces.",
+  "Champion, AI Grand Prix (Procom 2026), among 50+ teams.",
+  "4th place, AI Got Talent (DevDay 2026), with a sentiment-analysis ensemble scoring 0.986 F1.",
 ];
 
 export const education = {
   school: "FAST NUCES, Karachi",
+  degree: "Bachelor of Science in Computer Science, 7th semester",
   period: "Expected graduation 2027",
-  points: [
-    "Bachelor of Science in Computer Science, 7th semester.",
-    "GPA 3.68. Dean’s List of Honor for 5 semesters.",
-  ],
+  note: "GPA 3.68. Dean’s List of Honor for 5 semesters.",
 };
 
 export const skillGroups = [
-  { title: "Languages", items: "Go, TypeScript, JavaScript, C++, Python, SQL" },
+  { title: "languages", items: "Go, TypeScript, JavaScript, C++, Python, SQL" },
   {
-    title: "Backend and data",
+    title: "backend and data",
     items:
-      "Node.js, Express, REST APIs, WebSockets, BullMQ, PostgreSQL, MySQL, MongoDB, Redis",
+      "Node.js, NestJS, Express, REST APIs, WebSockets, BullMQ, PostgreSQL, MySQL, MongoDB, Redis",
   },
   {
-    title: "Infrastructure and testing",
-    items: "Kubernetes, Helm, Docker, Linux, CI/CD, Git, Go Testing, Vitest, Testcontainers",
+    title: "infrastructure and testing",
+    items:
+      "Kubernetes, Helm, Docker, Linux, GitHub Actions, CI/CD, Git, Go testing, Vitest, Testcontainers",
   },
-  { title: "Web and deployment", items: "React, Next.js, Vite, WebAssembly, Vercel, Railway" },
+  { title: "web and deployment", items: "React, Next.js, Vite, WebAssembly, Vercel, Railway" },
+];
+
+/** Dated, real events. Newest first. */
+export const news = [
+  { date: "2027-01-01", text: "Rebuilt this site as a plain, hand-made homepage." },
+  { date: "2026-11-24", text: "Wrote “Introducing Plugin Bench” for the OpenEverest blog." },
+  { date: "2026-11", text: "Finished the LFX Mentorship at OpenEverest." },
+  { date: "2026-08", text: "Started on Plugin Bench at OpenEverest." },
+  { date: "2026-07", text: "Started as a backend engineering intern at RoadGauge.ai." },
+];
+
+/** This site's own history, from its git log. */
+export const changelog = [
+  { date: "2027-01-01", text: "Rebuilt as an old-school homepage. Terminal, easter eggs, a static JSON API." },
+  { date: "2026-12-03", text: "Black, white and blue redesign around Go and MERN work, with isometric drawings." },
+  { date: "2026-08-11", text: "Redesign around open source work, with a dark palette and an animated hero." },
+  { date: "2026-07-16", text: "Backend-focused redesign with project showcases." },
+  { date: "2026-06-19", text: "First version, deployed to GitHub Pages on a custom domain." },
 ];

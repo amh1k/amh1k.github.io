@@ -1,18 +1,40 @@
+/* Four colours: paper, ink, link blue and an indigo accent for where you are. */
 :root {
-  /* Three colours. Quiet text and rules are white at reduced opacity. */
-  --black: #000;
-  --white: #fff;
-  --blue: #2e7bff;
-  --quiet: rgb(255 255 255 / 0.66);
-  --rule: rgb(255 255 255 / 0.18);
+  --paper: #fff7ef;
+  --ink: #1f2a5c;
+  --link: #1866a3;
+  --accent: #5b2ab8;
 
-  --font: var(--font-host-grotesk), system-ui, sans-serif;
+  --logo: #a9bacd;
+  --tint: rgb(91 42 184 / 0.09);
+  --term-bg: #1b1f38;
+  --term-ink: #ece6dc;
+  --term-prompt: #9fd2ff;
 
-  --size-headline: clamp(2.625rem, 5.2vw, 4.75rem);
-  --size-section: clamp(2rem, 4vw, 3.25rem);
-  --size-post: clamp(1.625rem, 3.2vw, 2.625rem);
+  --serif: var(--font-tinos), "Times New Roman", Times, "Liberation Serif", serif;
+  --mono: var(--font-courier-prime), "Courier New", Courier, "Liberation Mono", monospace;
+  --site-width: 60rem;
+  --measure: 40rem;
+}
 
-  --page-width: 77.5rem;
-  --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --section-space: clamp(4rem, 8vw, 7rem);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1a1a22;
+    --ink: #d7dcf0;
+    --link: #82c7f2;
+    --accent: #c3a8ff;
+    --logo: #4a5578;
+    --tint: rgb(195 168 255 / 0.1);
+    --term-bg: #0f1020;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #1a1a22;
+  --ink: #d7dcf0;
+  --link: #82c7f2;
+  --accent: #c3a8ff;
+  --logo: #4a5578;
+  --tint: rgb(195 168 255 / 0.1);
+  --term-bg: #0f1020;
 }
